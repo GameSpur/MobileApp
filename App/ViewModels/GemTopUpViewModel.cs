@@ -115,7 +115,7 @@ public class GemTopUpViewModel : BaseViewModel
         if (!_revenueCatBilling.IsInitialized())
             return;
         await _revenueCatBilling.Login(await SecureStorage.Default.GetAsync(AppConstant.InstanceIdKey));
-        Plans = new(loadedOfferings
+        Plans = new(loadedOfferings.Value
             .SelectMany(x => x.AvailablePackages
             .Where(x => x.OfferingIdentifier == "gems_top_ups")
             .Select(p => new GemsPlan
