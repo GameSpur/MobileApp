@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
-		<TargetFrameworks>net10.0-android;net10.0-ios</TargetFrameworks>
+		<TargetFrameworks>net11.0-android;net11.0-ios</TargetFrameworks>
 		<!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
 		<!-- <TargetFrameworks>$(TargetFrameworks);net7.0-tizen</TargetFrameworks> -->
 		<OutputType Condition="'$(TargetFramework)' != 'net8.0'">Exe</OutputType>
@@ -36,7 +36,7 @@
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug_Localhost|net8.0-maccatalyst|AnyCPU'">
 	  <DefineConstants>$(DefineConstants);Debug</DefineConstants>
 	</PropertyGroup>
-	<PropertyGroup Condition="'$(TargetFramework)'=='net10.0-ios' And '$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+	<PropertyGroup Condition="'$(TargetFramework)'=='net11.0-ios' And '$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
 	  <ProvisioningType>manual</ProvisioningType>
 	  <CodesignKey>Apple Development: Created via API (58ZF82AXS3)</CodesignKey>		
 	<UseInterpreter>true</UseInterpreter>
@@ -44,13 +44,13 @@
 	</PropertyGroup>
 	<ItemGroup Condition="$(TargetFramework.Contains('-android'))">
 		<GoogleServicesJson Include="Platforms\Android\Resources\google-services.json" Link="Platforms\Android\Resources\google-services.json" />
-		<PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData.Core.Ktx" Version="2.10.0.2" />
+		<PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData.Core.Ktx" Version="2.11.0.1" />
 	</ItemGroup>
 
 	<ItemGroup Condition="$(TargetFramework.Contains('-ios'))">
 		<BundleResource Include="Platforms\iOS\GoogleService-Info.plist" Link="GoogleService-Info.plist" />
 	</ItemGroup>
-	<PropertyGroup Condition="'$(TargetFramework)'=='net10.0-ios' And '$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+	<PropertyGroup Condition="'$(TargetFramework)'=='net11.0-ios' And '$(Configuration)|$(Platform)'=='Release|AnyCPU'">
 	  <ProvisioningType>manual</ProvisioningType>
 	  <CodesignKey>iPhone Distribution: Brice Friha (2J7ZRPFMY9)</CodesignKey>		
 	<UseInterpreter>true</UseInterpreter>
@@ -76,6 +76,7 @@
 	  <None Remove="Resources\Fonts\FontAwesome6Brands-Regular-400.otf" />
 	  <None Remove="Resources\Fonts\FontAwesome6Free-Regular-400.otf" />
 	  <None Remove="Resources\Fonts\FontAwesome6Free-Solid-900.otf" />
+	  <None Remove="Resources\Fonts\Lexend-SemiBold.ttf" />
 	  <None Remove="Resources\Fonts\Ubuntu-Bold.ttf" />
 	  <None Remove="Resources\Fonts\Ubuntu-BoldItalic.ttf" />
 	  <None Remove="Resources\Fonts\Ubuntu-Italic.ttf" />
@@ -89,6 +90,7 @@
 	  <MauiFont Include="Resources\Fonts\FontAwesome6Brands-Regular-400.otf" />
 	  <MauiFont Include="Resources\Fonts\FontAwesome6Free-Regular-400.otf" />
 	  <MauiFont Include="Resources\Fonts\FontAwesome6Free-Solid-900.otf" />
+	  <MauiFont Include="Resources\Fonts\Lexend-SemiBold.ttf" />
 	  <MauiFont Include="Resources\Fonts\Ubuntu-Bold.ttf" />
 	  <MauiFont Include="Resources\Fonts\Ubuntu-BoldItalic.ttf" />
 	  <MauiFont Include="Resources\Fonts\Ubuntu-Italic.ttf" />
@@ -109,14 +111,16 @@
 	  <MauiImage Include="Platforms\Android\Resources\drawable\notification_icon.png" />
 	</ItemGroup>
   <ItemGroup>
-    <PackageReference Include="CommunityToolkit.Maui" Version="14.2.0" />
-    <PackageReference Include="CommunityToolkit.Maui.Core" Version="14.2.0" />
-    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="AdamE.MemoryToolkit.Maui" Version="2.0.0" />
+    <PackageReference Include="CommunityToolkit.Maui" Version="17.0.0" />
+    <PackageReference Include="CommunityToolkit.Maui.Core" Version="17.0.0" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Custard" Version="0.4.0.5-rc" />
-    <PackageReference Include="Kebechet.Maui.RevenueCat.InAppBilling" Version="7.0.1" />
-    <PackageReference Include="Microsoft.Maui.Controls.Core" Version="10.0.100" />
-    <PackageReference Include="Microsoft.Maui.Core" Version="10.0.100" />
-    <PackageReference Include="Microsoft.Maui.Essentials" Version="10.0.100" />
+    <PackageReference Include="Kebechet.Maui.RevenueCat.InAppBilling" Version="10.3.1" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Maui.Controls.Core" Version="11.0.10" />
+    <PackageReference Include="Microsoft.Maui.Core" Version="11.0.10" />
+    <PackageReference Include="Microsoft.Maui.Essentials" Version="11.0.10" />
     <PackageReference Include="Plugin.FirebasePushNotifications" Version="3.0.28" />
     <PackageReference Include="Plugin.StoreReview" Version="6.2.0" />
     <PackageReference Include="Refractored.MvvmHelpers" Version="1.6.2" />
@@ -171,7 +175,7 @@
   </ItemGroup>
   
   <ItemGroup>
-    <PackageReference Update="Microsoft.Maui.Controls" Version="10.0.100" />
+    <PackageReference Update="Microsoft.Maui.Controls" Version="11.0.10" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Update="Microsoft.Maui.Controls.Compatibility" Version="8.0.91" />

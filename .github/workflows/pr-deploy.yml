@@ -3,13 +3,13 @@ name: PR Deployment Build
 on:
   workflow_dispatch:
   pull_request:
-    branches: ['develop']
+    branches: ["develop"]
     types: [opened, synchronize, reopened]
 env:
-  BUILD_VERSION: '1.5'
-  DOTNET_VERSION: 10.0.100
-  XCODE_VERSION: 27.1
-  DOTNET_VERSION_TARGETS: net10.0
+  BUILD_VERSION: "1.5"
+  DOTNET_VERSION: 11.0.100
+  XCODE_VERSION: 27.2
+  DOTNET_VERSION_TARGETS: net11.0
   CSPROJ_TO_BUILD: ./App/GamHubApp.csproj
   PROJECT_FOLDER: App
 jobs:
@@ -22,8 +22,8 @@ jobs:
       dotnetVersionTargets: ${{ env.DOTNET_VERSION_TARGETS }}
       csprojToBuild: ${{ env.CSPROJ_TO_BUILD }}
       projectFolder: ${{ env.PROJECT_FOLDER }}
-      packageName: 'com.bricefriha.aresgaming'
-      deploy-type: 'pr'
+      packageName: "com.bricefriha.aresgaming"
+      deploy-type: "pr"
     steps:
       - run: echo "Exposing env setup, because they can't be passed to nested workflows."
   #
@@ -36,7 +36,7 @@ jobs:
       xcode-version: ${{ needs.setup.outputs.xcodeVersion }}
       project-file: ${{ needs.setup.outputs.csprojToBuild }}
       project-folder: ${{ needs.setup.outputs.projectFolder }}
-      build-config: 'Release'
+      build-config: "Release"
       package-name: ${{ needs.setup.outputs.packageName }}
       deploy-type: ${{ needs.setup.outputs.deploy-type }}
       build-version: ${{ needs.setup.outputs.buildVersion }}
@@ -60,8 +60,8 @@ jobs:
       dotnet-version-target: ${{ needs.setup.outputs.dotnetVersionTargets }}
       project-file: ${{ needs.setup.outputs.csprojToBuild }}
       project-folder: ${{ needs.setup.outputs.projectFolder }}
-      build-config: 'Release'
-      generation: 'Atlas'
+      build-config: "Release"
+      generation: "Atlas"
       build-version: ${{ needs.setup.outputs.buildVersion }}
       deploy-type: ${{ needs.setup.outputs.deploy-type }}
       package-name: ${{ needs.setup.outputs.packageName }}

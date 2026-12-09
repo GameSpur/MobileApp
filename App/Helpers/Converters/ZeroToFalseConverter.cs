@@ -6,12 +6,17 @@ namespace GamHubApp.Helpers
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            return ((int)value) > 0;
+            if (value is null)
+            {
+                return false;
+            }
+
+            return (int)value > 0;
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            throw new NotImplementedException();
+            return !(bool)value ? 0 : 1;
         }
     }
 }

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Globalization;
-using Microsoft.Maui.Controls;
-using Microsoft.Maui;
-
+﻿using System.Globalization;
 namespace GamHubApp.Helpers
 {
     public class ArticleNotNullToBoolConverter : IValueConverter
@@ -14,7 +10,7 @@ namespace GamHubApp.Helpers
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            throw new NotImplementedException();
+            return value;
         }
     }
 }
