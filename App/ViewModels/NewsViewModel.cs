@@ -189,34 +189,12 @@ public class NewsViewModel : BaseViewModel
     {
         get
         {
-            ObservableRangeCollection<Article> upArticles = [];
-            
-            try
-            {
-            for (int i = 0; i < _articles?.Count; i++)
-            {
-                var article = _articles[i];
-                article.Source = _sources.SingleOrDefault(src => src.MongoId == article.SourceId);
 
-                if (article.Source?.IsSelected ?? true)
-                    upArticles.Add(article);
-            }
-
-            }
-
-            catch (Exception ex)
-            {
-#if DEBUG
-                Debug.WriteLine(ex);
-
-#else
-                SentrySdk.CaptureException(ex);
-#endif
-            }
-            return upArticles;
+            return _articles;
         }
         set
         {
+            
             _articles = value;
 
             if (IsSearching != true)
@@ -360,6 +338,7 @@ public class NewsViewModel : BaseViewModel
         }
     }
     public bool IsLoadingChunks { get; private set; }
+    private Func<Article, bool> _articleValidationPredicate;
 
     private List<Source> _sources = [];
 
@@ -379,6 +358,10 @@ public class NewsViewModel : BaseViewModel
         _generalDB = generalDataBase;
         _backUpDataBase = backUpDataBase;
         _sourceService = sourceService;
+        _articleValidationPredicate = article =>
+                        (article.Blocked == null || article.Blocked == false)
+                        && article.Source.IsActive &&
+                        (_sources.SingleOrDefault(src => src.MongoId == article.SourceId).IsSelected);
 
         // Listen for updates from Settings
         _sourceService.SourcesChanged += OnSourcesChanged;
@@ -546,7 +529,7 @@ public class NewsViewModel : BaseViewModel
             return;
         TrendingArticles = newTrendingArticles;
     }
-
+   
     /// <summary>
     /// Fetch the newest articles
     /// </summary>
@@ -569,8 +552,7 @@ public class NewsViewModel : BaseViewModel
             var articles = new ObservableRangeCollection<Article>([.. (await CurrentApp.DataFetcher
                             .GetMainFeedUpdate(_lastCallDateTime)
                             .ConfigureAwait(false))
-                            .Where(article =>
-                                (article.Blocked == null || article.Blocked == false) && article.Source.IsActive)]);
+                            .Where(_articleValidationPredicate)]);
 
             if (articles.Count == 0)
                 return;
@@ -616,29 +598,33 @@ public class NewsViewModel : BaseViewModel
     {
         try
         {
-        // Check internet
-        if (Connectivity.NetworkAccess != NetworkAccess.Internet)
-        {
-                _ =Task.Run(static async () =>
-                {
-                    await Task.Delay(2000);
-                    if (Shell.Current?.CurrentPage is NewsPage page)
-                        await page.DisplayMessage($"You're offline, please make sure you're connected to the internet")
-                             .ConfigureAwait(false);
 
-                });
+            Sources = await _generalDB.GetSources();
+            // Check internet
+            if (Connectivity.NetworkAccess != NetworkAccess.Internet)
+            {
+                    _ =Task.Run(static async () =>
+                    {
+                        await Task.Delay(2000);
+                        if (Shell.Current?.CurrentPage is NewsPage page)
+                            await page.DisplayMessage($"You're offline, please make sure you're connected to the internet")
+                                 .ConfigureAwait(false);
 
-            return;
-        }
+                    });
 
-        // Load the artcles of the last 24hrs
-        IEnumerable<Article> fetchedArticles = (await CurrentApp.DataFetcher.GetMainFeedUpdate(DateTime.UtcNow.AddHours(-_refreshInterval).ToString("dd-MM-yyy_HH:mm:ss")).ConfigureAwait(false)).Where(article => (article.Blocked == null || article.Blocked == false) && article.Source.IsActive);
+                return;
+            }
 
-        if (fetchedArticles.Any())
-            Articles = new ObservableRangeCollection<Article>(fetchedArticles);
 
-        // Refresh the db
-        await RefreshDB().ConfigureAwait(false);
+            // Load the artcles of the last 24hrs
+            IEnumerable<Article> fetchedArticles = (await CurrentApp.DataFetcher.GetMainFeedUpdate(DateTime.UtcNow.AddHours(-_refreshInterval).ToString("dd-MM-yyy_HH:mm:ss"))
+                    .ConfigureAwait(false))
+                    .Where(_articleValidationPredicate);
+            if (fetchedArticles.Any())
+                Articles = new ObservableRangeCollection<Article>(fetchedArticles);
+
+            // Refresh the db
+            await RefreshDB().ConfigureAwait(false);
 
         }
         catch (Exception ex)
@@ -664,8 +650,9 @@ public class NewsViewModel : BaseViewModel
         await Task.Run(async () =>
         {
             // get articles of the next 24hours after that
-            var collection = (await CurrentApp.DataFetcher.GetFeedChunk(_articles.LastOrDefault().FullPublishDate, 12)).Where(article => (article.Blocked == null || article.Blocked == false) && article.Source.IsActive).ToList();
+            var collection = (await CurrentApp.DataFetcher.GetFeedChunk(_articles.LastOrDefault().FullPublishDate, 12)).Where(_articleValidationPredicate).ToList();
             
+
             Articles.AddRange(collection);
 
         }).ContinueWith(res => IsLoadingChunks = false);
@@ -834,6 +821,9 @@ public class NewsViewModel : BaseViewModel
         {
             // Refresh the time displayed when be comeback
             RefreshArticlesTime();
+            Sources = await _generalDB.GetSources();
+
+            Articles = [with(_articles.Where(_articleValidationPredicate))];
 #if ANDROID
             IsRefreshing = true;
 #elif IOS
@@ -844,10 +834,8 @@ public class NewsViewModel : BaseViewModel
             else
                 RefreshFeed.Execute(_isSearching);
 #endif
-            Sources = await _generalDB.GetSources();
         }
-        Sources = await _generalDB.GetSources();
-        
+
         await FetchTrendingArticles();
 
         ObservableCollection <Feed> curFeeds = [.. await _generalDB.GetFeeds()];
