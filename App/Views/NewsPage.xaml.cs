@@ -6,7 +6,6 @@ using GamHubApp.Services.ChangedMessages;
 
 namespace GamHubApp.Views;
 
-[XamlCompilation(XamlCompilationOptions.Compile)]
 public partial class NewsPage : ContentPage
 {
     private NewsViewModel _vm;

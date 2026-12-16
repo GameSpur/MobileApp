@@ -298,7 +298,7 @@
                 <Button Text="{Binding UnnoticedArticles.Count, StringFormat='{0} new articles'}"
                         BackgroundColor="{StaticResource PrimaryAccent}"
                         TextColor="{StaticResource FontColor}"
-                        IsVisible="{Binding UnnoticedArticles.Count, Converter={StaticResource ZeroToFalseConverter}, Mode=TwoWay}"
+                        IsVisible="{Binding UnnoticedArticles.Count, Converter={StaticResource ZeroToFalseConverter}, Mode=OneWay}"
                         FontFamily="P-Bold"
                         FontSize="15"
                         Padding="1"

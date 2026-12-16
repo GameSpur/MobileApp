@@ -25,13 +25,6 @@
     <helpers:ArticleNullToBoolConverter x:Key="ArticleNullToBoolConverter"/>
     <helpers:ArticleNotNullToBoolConverter x:Key="ArticleNotNullToBoolConverter"/>
 
-    <ResourceDictionary>
-        <OnPlatform x:Key="TitleRightMargin" x:TypeArguments="x:Double">
-            <On Platform="iOS" Value="2*" />
-            <On Platform="Android" Value="1.9*" />
-        </OnPlatform>
-    </ResourceDictionary>
-
     <!-- Buttons -->
     <Style TargetType="Border"
                x:Key="ButtonBorder">
