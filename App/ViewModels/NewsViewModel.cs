@@ -809,23 +809,23 @@ public class NewsViewModel : BaseViewModel
      /// </summary>
     public async Task Resume()
     {
-            if (IsFirstLoad)
-            {
+        if (IsFirstLoad)
+        {
 
-                _ = FetchExistingArticles().ContinueWith(_ =>
-                {
-                    IsFirstLoad = false;
-                });
-            }
-            else
+            _ = FetchExistingArticles().ContinueWith(_ =>
             {
-                // Refresh the time displayed when be comeback
-                RefreshArticlesTime();
-                Sources = await _generalDB.GetSources();
+                IsFirstLoad = false;
+            });
+        }
+        else
+        {
+            // Refresh the time displayed when be comeback
+            RefreshArticlesTime();
+            Sources = await _generalDB.GetSources();
 
-                Articles = [with(_articles.Where(_articleValidationPredicate))];
+            Articles = [with(_articles.Where(_articleValidationPredicate))];
 #if ANDROID
-                IsRefreshing = true;
+            IsRefreshing = true;
 #elif IOS
             // NOTE: we can't always set `IsRefreshing` on iOS otherwise it would trigger a scroll upwards
             // see more: https://github.com/Gamhub-io/MobileApp/issues/330
@@ -834,18 +834,18 @@ public class NewsViewModel : BaseViewModel
             else
                 RefreshFeed.Execute(_isSearching);
 #endif
-            }
+        }
 
-            await FetchTrendingArticles();
+        await FetchTrendingArticles();
 
         ObservableCollection <Feed> curFeeds = [.. await _generalDB.GetFeeds()];
 
-            // We try to figure out if the two feed lists contains the same items
-            if (!FeedToolkit.CampareItems(Feeds, curFeeds))
-            {
-                // Reload the feeds
-                Feeds = curFeeds;
-            }
+        // We try to figure out if the two feed lists contains the same items
+        if (!FeedToolkit.CampareItems(Feeds, curFeeds))
+        {
+            // Reload the feeds
+            Feeds = curFeeds;
+        }
 
     }
 
