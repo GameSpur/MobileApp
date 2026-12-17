@@ -61,6 +61,11 @@
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net9.0-ios|AnyCPU'">
 	  <MtouchLink>SdkOnly</MtouchLink>
 	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+		    <AndroidLinkTool>r8</AndroidLinkTool>
+		    <AndroidR8ObfuscationMode>private-members</AndroidR8ObfuscationMode>
+		    <AndroidCreateProguardMappingFile>true</AndroidCreateProguardMappingFile>
+	</PropertyGroup>
 
 	<ItemGroup>
 		<!-- App Icon -->
