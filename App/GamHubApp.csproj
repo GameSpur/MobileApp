@@ -26,6 +26,9 @@
 		<Configurations>Debug;Release;Debug_Localhost</Configurations>
 		
 	</PropertyGroup>
+	<PropertyGroup>
+		<MauiVersion>10.0.110</MauiVersion>
+	</PropertyGroup>
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug_Localhost|net8.0-android34.0|AnyCPU'">
 	  <DebugSymbols>True</DebugSymbols>
 	  <DefineConstants>$(DefineConstants);Debug</DefineConstants>
