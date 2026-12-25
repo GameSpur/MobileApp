@@ -805,10 +805,11 @@ public class NewsViewModel : BaseViewModel
     }
 
     /// <summary>
-     /// Processed launched when the page reappear
-     /// </summary>
+    /// Processed launched when the page reappear
+    /// </summary>
     public async Task Resume()
     {
+        List<Task> threads = new();
         if (IsFirstLoad)
         {
 
@@ -823,7 +824,10 @@ public class NewsViewModel : BaseViewModel
             RefreshArticlesTime();
             Sources = await _generalDB.GetSources();
 
-            Articles = [with(_articles.Where(_articleValidationPredicate))];
+            if (OnTopScroll)
+                Articles = [with(_articles.Where(_articleValidationPredicate))];
+            else
+                threads.Add(FetchNewerArticles());
 #if ANDROID
             IsRefreshing = true;
 #elif IOS
@@ -836,7 +840,9 @@ public class NewsViewModel : BaseViewModel
 #endif
         }
 
-        await FetchTrendingArticles();
+        threads.Add(FetchTrendingArticles());
+
+        await Task.WhenAll(threads);
 
         ObservableCollection <Feed> curFeeds = [.. await _generalDB.GetFeeds()];
 
