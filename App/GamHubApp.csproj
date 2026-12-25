@@ -46,6 +46,7 @@
 		<GoogleServicesJson Include="Platforms\Android\Resources\google-services.json" Link="Platforms\Android\Resources\google-services.json" />
 		<PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData.Core.Ktx" Version="2.11.0.1" />
 	</ItemGroup>
+	
 
 	<ItemGroup Condition="$(TargetFramework.Contains('-ios'))">
 		<BundleResource Include="Platforms\iOS\GoogleService-Info.plist" Link="GoogleService-Info.plist" />
@@ -65,6 +66,10 @@
 		    <AndroidLinkTool>r8</AndroidLinkTool>
 		    <AndroidR8ObfuscationMode>private-members</AndroidR8ObfuscationMode>
 		    <AndroidCreateProguardMappingFile>true</AndroidCreateProguardMappingFile>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(TargetFramework)'=='net11.0-ios'">
+	  <CodesignKey>Apple Development: Created via API (2PPFYM8WNA)</CodesignKey>
+	  <CodesignProvision>VS: com.bricefriha.aresgaming Development</CodesignProvision>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -123,9 +128,9 @@
     <PackageReference Include="Custard" Version="0.4.0.5-rc" />
     <PackageReference Include="Kebechet.Maui.RevenueCat.InAppBilling" Version="10.3.1" />
     <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
-    <PackageReference Include="Microsoft.Maui.Controls.Core" Version="11.0.10" />
-    <PackageReference Include="Microsoft.Maui.Core" Version="11.0.10" />
-    <PackageReference Include="Microsoft.Maui.Essentials" Version="11.0.10" />
+    <PackageReference Include="Microsoft.Maui.Controls.Core" Version="11.0.20" />
+    <PackageReference Include="Microsoft.Maui.Core" Version="11.0.20" />
+    <PackageReference Include="Microsoft.Maui.Essentials" Version="11.0.20" />
     <PackageReference Include="Plugin.FirebasePushNotifications" Version="3.0.28" />
     <PackageReference Include="Plugin.StoreReview" Version="6.2.0" />
     <PackageReference Include="Refractored.MvvmHelpers" Version="1.6.2" />
@@ -180,7 +185,7 @@
   </ItemGroup>
   
   <ItemGroup>
-    <PackageReference Update="Microsoft.Maui.Controls" Version="11.0.10" />
+    <PackageReference Update="Microsoft.Maui.Controls" Version="11.0.20" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Update="Microsoft.Maui.Controls.Compatibility" Version="8.0.91" />
