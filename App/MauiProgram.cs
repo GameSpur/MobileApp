@@ -9,6 +9,7 @@ using Maui.RevenueCat.InAppBilling;
 using GamHubApp.Core;
 using CustardApi.Objects;
 using Maui.Nuke;
+using Microsoft.Maui.LifecycleEvents;
 
 
 #if IOS
@@ -80,6 +81,17 @@ public static class MauiProgram
                    handlers.AddHandler(typeof(HtmlLabel), typeof(HtmlLabelHandler));
 #endif
                });
+        builder.ConfigureLifecycleEvents(events =>
+        {
+#if IOS || MACCATALYST
+    events.AddiOS(ios => ios
+        .PerformActionForShortcutItem((application, shortcutItem, completion) =>
+        {
+            Console.WriteLine($"App Action received: {shortcutItem.Type}");
+            completion(false);
+        }));
+#endif
+        });
 #if DEBUG_LOCALHOST
 builder.Services.AddCustard(host: AppConstant.Localhost,
                                 port: 255,
