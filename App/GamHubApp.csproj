@@ -70,10 +70,6 @@
 		    <AndroidR8ObfuscationMode>private-members</AndroidR8ObfuscationMode>
 		    <AndroidCreateProguardMappingFile>true</AndroidCreateProguardMappingFile>
 	</PropertyGroup>
-	<PropertyGroup Condition="'$(TargetFramework)'=='net11.0-ios'">
-	  <CodesignKey>Apple Development: Created via API (2PPFYM8WNA)</CodesignKey>
-	  <CodesignProvision>VS: com.bricefriha.aresgaming Development</CodesignProvision>
-	</PropertyGroup>
 
 	<ItemGroup>
 		<!-- App Icon -->
