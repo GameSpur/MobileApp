@@ -122,6 +122,15 @@
                                     ItemsUpdatingScrollMode="KeepScrollOffset"
                                     HorizontalOptions="Center"
                                     Margin="8,0">
+                        <CollectionView.Triggers>
+                            <DataTrigger Binding="{Binding Feeds.Count}"
+                                         TargetType="CollectionView"
+                                         Value="0">
+                                  <Setter Property="IsVisible" 
+                                        Value="False" />
+                             </DataTrigger>
+
+                        </CollectionView.Triggers>
                         <CollectionView.Header>
                             <BoxView  Margin="0">
                                 <BoxView.HeightRequest>
