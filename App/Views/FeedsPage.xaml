@@ -122,6 +122,15 @@
                                     ItemsUpdatingScrollMode="KeepScrollOffset"
                                     HorizontalOptions="Center"
                                     Margin="8,0">
+                        <CollectionView.Triggers>
+                            <DataTrigger Binding="{Binding Feeds.Count}"
+                                         TargetType="CollectionView"
+                                         Value="0">
+                                  <Setter Property="IsVisible" 
+                                        Value="False" />
+                             </DataTrigger>
+
+                        </CollectionView.Triggers>
                         <CollectionView.Header>
                             <BoxView  Margin="0">
                                 <BoxView.HeightRequest>
@@ -157,7 +166,7 @@
                     <Button Text="{Binding UnnoticedArticles.Count, StringFormat='{0} new articles'}"
                             BackgroundColor="{StaticResource PrimaryAccent}"
                             TextColor="{StaticResource FontColor}"
-                            IsVisible="{Binding UnnoticedArticles.Count, Converter={StaticResource ZeroToFalseConverter}, Mode=TwoWay}"
+                            IsVisible="{Binding UnnoticedArticles.Count, Converter={StaticResource ZeroToFalseConverter}, Mode=OneWay}"
                             FontFamily="P-Bold"
                             FontSize="15"
                             Padding="1"
