@@ -38,7 +38,7 @@
 
             <!-- Notifications -->
             <Border StrokeShape="RoundRectangle 20"
-                    IsVisible="{Binding IsOnline}"
+                    IsVisible="{Binding FeedNotification, Converter={StaticResource BoolNullToBoolConverter}}"
                     BackgroundColor="{DynamicResource LightDark}"
                     WidthRequest="350"
                     HeightRequest="50">
