@@ -87,8 +87,11 @@ public class EditFeedViewModel : BaseViewModel
         if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(token))
             return;
 
+        if (!(_feedNotificationPrev != _feedNotification))
+            return;
+
         // Update subcription 
-        if (_feedNotification && !(_feedNotificationPrev != _feedNotification))
+        if (_feedNotification)
             await CurrentApp.DataFetcher.SubscribeToFeed(id, token);
         else
             await CurrentApp.DataFetcher.UnsubscribeToFeed(id, token);
