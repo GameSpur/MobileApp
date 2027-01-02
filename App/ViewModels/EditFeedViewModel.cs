@@ -23,8 +23,8 @@ public class EditFeedViewModel : BaseViewModel
     }
 
     private bool? _feedNotificationPrev;
-    private bool _feedNotification;
-    public bool FeedNotification
+    private bool? _feedNotification;
+    public bool? FeedNotification
     {
         get { return _feedNotification; }
         set
@@ -87,8 +87,11 @@ public class EditFeedViewModel : BaseViewModel
         if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(token))
             return;
 
+        if (!(_feedNotificationPrev != _feedNotification) || _feedNotification is null)
+            return;
+
         // Update subcription 
-        if (_feedNotification && !(_feedNotificationPrev != _feedNotification))
+        if (_feedNotification ?? false)
             await CurrentApp.DataFetcher.SubscribeToFeed(id, token);
         else
             await CurrentApp.DataFetcher.UnsubscribeToFeed(id, token);
@@ -125,7 +128,7 @@ public class EditFeedViewModel : BaseViewModel
     {
         string id = _feed.MongoID;
         string token = await SecureStorage.Default.GetAsync(AppConstant.NotificationToken);
-        if (!string.IsNullOrEmpty(id) && !string.IsNullOrEmpty(token))
+        if (!string.IsNullOrEmpty(id) && !string.IsNullOrEmpty(token) && IsOnline)
         {
             FeedNotification = await CurrentApp.DataFetcher.CheckSubStatus(id, token);
         }

@@ -63,12 +63,15 @@
         <Label Grid.Row="1"
                HorizontalOptions="Center"
                HorizontalTextAlignment="Center"
-               Text="{Binding Deal.Title,
-                              Source={x:Reference preview}, Converter={StaticResource MaxLengthConverter}, ConverterParameter={Binding TitleLimit,Source={x:Reference preview}}}"
-               TextColor="{StaticResource FontColor}"
                FontFamily="P-Bold"
                x:Name="label"
                FontSize="20">
+            <Label.Text>
+                <MultiBinding Converter="{StaticResource MaxLengthMultiConverter}">
+                    <Binding Path="Deal.Title" Source="{x:Reference preview}" />
+                    <Binding Path="TitleLimit" Source="{x:Reference preview}" />
+                </MultiBinding>
+            </Label.Text>
             <Label.Behaviors>
                 <mct:TouchBehavior Command="{Binding Deal.Navigate,
                                             Source={x:Reference preview}}"
