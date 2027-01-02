@@ -14,6 +14,7 @@
     <helpers:BoolToBookmarkConveter x:Key="BoolToBookmarkConveter"/>
     <helpers:MultipleTOBoolConverter x:Key="MultipleTOBoolConverter"/>
     <helpers:MaxLengthConverter x:Key="MaxLengthConverter"/>
+    <helpers:MaxLengthMultiConverter x:Key="MaxLengthMultiConverter"/>
     <helpers:ThumbnailConverter x:Key="ThumbnailConverter"/>
     <helpers:BoolInverseConverter x:Key="BoolInverseConverter"/>
     <helpers:ZeroToFalseConverter x:Key="ZeroToFalseConverter"/>
@@ -24,6 +25,7 @@
     <helpers:NullOrEmptyStringConverter x:Key="NullOrEmptyStringConverter"/>
     <helpers:ArticleNullToBoolConverter x:Key="ArticleNullToBoolConverter"/>
     <helpers:ArticleNotNullToBoolConverter x:Key="ArticleNotNullToBoolConverter"/>
+    <helpers:BoolNullToBoolConverter x:Key="BoolNullToBoolConverter"/>
 
     <!-- Buttons -->
     <Style TargetType="Border"
@@ -91,7 +93,7 @@
            BasedOn="{StaticResource PrimaryActionButtonStyle}">
         <Setter Property="BackgroundColor"
                 Value="{StaticResource Primary}" />
-        <Setter Property="TextColor" Value="{StaticResource Dark}" />
+        <Setter Property="TextColor" Value="{StaticResource FontColor}" />
     </Style>
 
     <Style TargetType="Label"
